@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+
+<!-- TAB TITLE + ICON -->
+<title>Rivals Cheats</title>
+<link rel="icon" type="image/png" href="assets/logo.png">
+
+<script src="https://www.paypal.com/sdk/js?client-id=YOUR_CLIENT_ID&currency=GBP"></script>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: radial-gradient(circle at top, #0a0a0a, #050505);
+    color: white;
+    overflow-x: hidden;
+}
+
+/* CANVAS */
+canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: -2;
+}
+
+/* NAV */
+.nav {
+    display: flex;
+    justify-content: space-between;
+    padding: 20px 60px;
+    border-bottom: 1px solid #1a1a1a;
+    backdrop-filter: blur(10px);
+    animation: fadeDown 1s ease;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo img {
+    width: 38px;
+    filter: drop-shadow(0 0 8px white);
+    animation: glowPulse 2s infinite alternate;
+}
+
+.nav a {
+    color: #aaa;
+    margin-left: 20px;
+    text-decoration: none;
+    position: relative;
+}
+
+.nav a::after {
+    content: "";
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 0%;
+    height: 2px;
+    background: white;
+    transition: 0.3s;
+}
+
+.nav a:hover::after {
+    width: 100%;
+}
+
+.nav a:hover {
+    color: white;
+}
+
+/* HERO */
+.hero {
+    text-align: center;
+    margin-top: 100px;
+    animation: fadeUp 1s ease;
+}
+
+.hero h1 {
+    font-size: 48px;
+    animation: glowText 2s infinite alternate;
+}
+
+.hero p {
+    color: #aaa;
+}
+
+/* STATS */
+.stats {
+    display: flex;
+    justify-content: center;
+    gap: 120px;
+    margin-top: 40px;
+}
+
+.stats div:hover {
+    transform: scale(1.1);
+}
+
+/* PRODUCTS */
+.products {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    padding: 60px;
+    flex-wrap: wrap;
+}
+
+.card {
+    width: 260px;
+    background: #0c0c0c;
+    border: 1px solid #1a1a1a;
+    padding: 20px;
+    text-align: center;
+    border-radius: 12px;
+    transition: 0.4s;
+    animation: fadeUp 1.2s ease;
+}
+
+.card:hover {
+    transform: translateY(-10px) scale(1.02);
+    border-color: white;
+    box-shadow: 0 0 25px rgba(255,255,255,0.3);
+}
+
+.card img {
+    width: 100%;
+    height: 130px;
+    object-fit: contain;
+    transition: 0.3s;
+}
+
+.card:hover img {
+    transform: scale(1.1);
+}
+
+/* BUTTON */
+.btn {
+    margin-top: 10px;
+    padding: 10px;
+    width: 100%;
+    border: 1px solid white;
+    background: none;
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: white;
+    color: black;
+    box-shadow: 0 0 15px white;
+}
+
+/* POPUP */
+.popup {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -60%) scale(0.8);
+    background: #111;
+    padding: 25px;
+    width: 420px;
+    border: 1px solid white;
+    opacity: 0;
+    pointer-events: none;
+    transition: 0.3s;
+    border-radius: 12px;
+}
+
+.popup.active {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+    pointer-events: auto;
+    box-shadow: 0 0 30px rgba(255,255,255,0.3);
+}
+
+.popup img {
+    width: 100%;
+    margin-bottom: 10px;
+}
+
+/* STATUS */
+.status {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    animation: pulse 1.5s infinite;
+}
+
+.working { background: #00ff88; }
+.not-working { background: #ff2b2b; }
+.risky { background: #ffcc00; }
+
+/* ANIMATIONS */
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes glowText {
+    from { text-shadow: 0 0 5px white; }
+    to { text-shadow: 0 0 20px white; }
+}
+
+@keyframes glowPulse {
+    from { filter: drop-shadow(0 0 5px white); }
+    to { filter: drop-shadow(0 0 15px white); }
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.4); opacity: 0.5; }
+    100% { transform: scale(1); opacity: 1; }
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="snow"></canvas>
+
+<!-- NAV -->
+<div class="nav">
+    <div class="logo">
+        <img src="assets/logo.png">
+        <span>Rivals Cheats</span>
+    </div>
+
+    <div>
+        <a href="#">Home</a>
+        <a href="#">Products</a>
+        <a href="https://discord.gg/EjdHNsMW" target="_blank">Support</a>
+    </div>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+    <h1>The #1 Rivals Products</h1>
+    <p>Secure Payments • Instant Delivery • Premium Tools</p>
+
+    <div class="stats">
+        <div><h2>1</h2><p>PRODUCTS SOLD</p></div>
+        <div><h2>5.00 ★</h2><p>PRODUCT RATING</p></div>
+    </div>
+</div>
+
+<!-- PRODUCTS -->
+<div class="products">
+    <div class="card">
+        <h3>Matcha External - Sold Out</h3>
+        <img src="assets/image1.png">
+        <p>£5</p>
+        <button class="btn" onclick="openPopup()">View Details</button>
+    </div>
+</div>
+
+<!-- POPUP -->
+<div class="popup" id="popup">
+    <span class="close" onclick="closePopup()">X</span>
+
+    <img src="assets/image1.png">
+
+    <h2>Matcha External - Sold Out</h2>
+
+    <div class="status">
+        <div class="dot working"></div>
+        <span>Working</span>
+    </div>
+
+    <p style="font-size:13px;">
+    Best Aimbot<br>
+    Visuals<br>
+    Lua Execution<br>
+    Script Decompiler<br>
+    </p>
+
+    <div id="paypal-button-container"></div>
+</div>
+
+<script>
+function openPopup() {
+    document.getElementById("popup").classList.add("active");
+}
+
+function closePopup() {
+    document.getElementById("popup").classList.remove("active");
+}
+
+/* PAYPAL */
+paypal.Buttons({
+    createOrder: (data, actions) => {
+        return actions.order.create({
+            purchase_units: [{ amount: { value: "10.47" } }]
+        });
+    }
+}).render('#paypal-button-container');
+
+/* SNOW */
+const canvas = document.getElementById("snow");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let snowflakes = [];
+
+for(let i = 0; i < 150; i++){
+    snowflakes.push({
+        x: Math.random()*canvas.width,
+        y: Math.random()*canvas.height,
+        r: Math.random()*3,
+        d: Math.random()
+    });
+}
+
+function drawSnow(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    ctx.fillStyle = "white";
+    ctx.beginPath();
+
+    snowflakes.forEach(f => {
+        ctx.moveTo(f.x,f.y);
+        ctx.arc(f.x,f.y,f.r,0,Math.PI*2,true);
+    });
+
+    ctx.fill();
+    moveSnow();
+}
+
+let angle = 0;
+function moveSnow(){
+    angle += 0.01;
+    snowflakes.forEach(f => {
+        f.y += Math.cos(angle+f.d)+1;
+        f.x += Math.sin(angle)*2;
+
+        if(f.y > canvas.height){
+            f.y = 0;
+            f.x = Math.random()*canvas.width;
+        }
+    });
+}
+
+setInterval(drawSnow, 30);
+</script>
+
+</body>
+</html>
